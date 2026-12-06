@@ -1,11 +1,9 @@
 # 淘宝页面读取架构指南
 
 > 改 `src/content/taobao/`、淘宝/天猫页面读取、选择器、工作标签页或安全验证时必读。
-> 商品采集的专题深入设计见 `docs/taobao-product-collection-agent-guide.md`。
 
 后续会有大量能力依赖淘宝/天猫页面元素读取。此类能力必须作为 content 子系统维护，不要把 DOM 解析、业务流程和浮层 UI 混在一起。
 
-淘宝商品采集的专门设计说明见 `docs/taobao-product-collection-agent-guide.md`。修改上货模块、商品详情采集、淘宝页面模型读取或详情图采集前，AI agent 必须先阅读该文档，并按文档要求用真实登录页面验证结构变化。
 
 `src/content/taobao/` 按以下职责组织：
 

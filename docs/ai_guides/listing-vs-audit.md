@@ -1,8 +1,8 @@
 # 上货草稿与商品提审边界指南
 
-> 改上货管理、商品提审、`productAudit` 相关 service/runtime channel 时必读。
+> 改商品提审、`productAudit` 相关 service/runtime channel 时必读。
 
-上货管理和商品提审是两个不同业务域，不能因为微信底层接口名称相近而混用流程。
+独立上货插件 `dianxiaoqi-lister` 创建微信小店草稿箱商品。管家负责读取现有草稿、合规扫描和商品提审。下列约定描述两边的业务边界。
 
 - 上货管理当前只允许创建微信小店草稿箱商品，业务命令必须使用 `DraftBox` 语义，例如 `prepareWxDraftBoxProduct`、`createPreparedWxDraftBoxProduct` 或 `createWxDraftBoxProduct`。
 - 上货管理创建草稿箱时必须固定 `listing=0`，不得暴露 `autoListing`、`listing=1` 或“自动提审/上架”开关。

@@ -3,7 +3,6 @@ import { recordActivityWaitingUser } from '../activity-logs/activity-log-service
 import { createDiagnosticLogger } from '../logging/diagnostic-logger.ts';
 import { activateTaobaoWorkTab, ensureTaobaoTaskWorkTab } from '../taobao-workspace/work-tab-service.ts';
 import { hasActivePurchaseLookupSession } from '../purchase-lookup/purchase-lookup-session-service.ts';
-import { hasActiveProductCopySession } from '../services/product-copy-session-service.ts';
 import { hasActiveTaobaoRefundSession } from '../taobao-refund/taobao-refund-session-service.ts';
 
 /**
@@ -147,12 +146,12 @@ export function buildTaobaoLoginSnapshot(params: {
 /**
  * 检查是否有淘宝读取任务正在使用 background-task 工作页。
  *
- * purchase-lookup / product-copy / refund 都复用同一个 background-task 工作页。
+ * purchase-lookup / refund 都复用同一个 background-task 工作页。
  * 若其中任何一个正在跑，探测导航会打断它（content script 读 DOM 读到一半被导航走）。
  * 心跳探测前应让位，等任务跑完再探测。
  */
 function hasActiveTaobaoReadSession(): boolean {
-  return hasActivePurchaseLookupSession() || hasActiveProductCopySession() || hasActiveTaobaoRefundSession();
+  return hasActivePurchaseLookupSession() || hasActiveTaobaoRefundSession();
 }
 
 /**

@@ -16,11 +16,9 @@
     "build:firefox": "wxt build -b firefox",
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
-    "test": "node --test --experimental-strip-types tests/*.test.ts tests/*.test.mjs",
+    "test": "node --import tsx --test tests/*.test.ts",
     "compile": "tsc --noEmit",
     "verify": "npm run test && npm run compile && npm run build",
-    "data:wxshop-categories": "node scripts/fetch-wxshop-categories.mjs",
-    "data:category-map:itemcats": "node scripts/build-taobao-itemcat-wxshop-category-map.mjs",
     "push": "npm run verify && npm version patch -m 'chore: v%s' && git push --follow-tags",
     "postinstall": "wxt prepare"
   },

@@ -8,7 +8,6 @@ import { createOrderAssociationRuntimeHandlers } from '../runtime-handlers/order
 import { createPurchaseLookupRuntimeHandlers } from '../runtime-handlers/purchase-lookup-handlers';
 import { createRealAddressRuntimeHandlers } from '../runtime-handlers/real-address-handlers';
 import { createProductRuntimeHandlers } from '../runtime-handlers/product-handlers';
-import { createProductCopyRuntimeHandlers } from '../runtime-handlers/product-copy-handlers';
 import { createProductAuditRuntimeHandlers } from '../runtime-handlers/product-audit-handlers';
 import { createProductSourceRuntimeHandlers } from '../runtime-handlers/product-source-handlers';
 import { createQuotaRuntimeHandlers } from '../runtime-handlers/quota-handlers';
@@ -22,7 +21,6 @@ import { createTaobaoRefundRuntimeHandlers } from '../runtime-handlers/taobao-re
 import { createComplianceRuntimeHandlers } from '../runtime-handlers/compliance-handlers';
 import { createViolationWordRuntimeHandlers } from '../runtime-handlers/violation-word-handlers';
 import { createLicenseRuntimeHandlers } from '../runtime-handlers/license-handlers';
-import { createWxCategoryDataRuntimeHandlers } from '../runtime-handlers/wx-category-data-handlers';
 import { assertFeatureAccess } from '../licensing/licensing-service';
 import { clearDraftPagination, deleteDraft, fetchDrafts, submitDraftAudit } from '../services/draft-service';
 import { runProductAuditTask } from '../services/product-audit-task-service';
@@ -72,26 +70,6 @@ const FEATURE_CHANNELS = {
   'productSources:set': 'orders',
   'productSources:remove': 'orders',
   'products:getQrcode': 'orders',
-  'productCopy:list': 'productCopy',
-  'productCopy:remove': 'productCopy',
-  'productCopy:getDraftParameterOptions': 'productCopy',
-  'productCopy:getCreatedProduct': 'productCopy',
-  'productCopy:getDefaultSettings': 'productCopy',
-  'productCopy:saveDefaultSettings': 'productCopy',
-  'productCopy:open': 'productCopy',
-  'productCopy:getCurrentTabSession': 'productCopy',
-  'productCopy:markPageReady': 'productCopy',
-  'productCopy:reportChallenge': 'productCopy',
-  'productCopy:resolveChallenge': 'productCopy',
-  'productCopy:complete': 'productCopy',
-  'productCopy:fail': 'productCopy',
-  'productCopy:suggestWxCategoryFromFullList': 'productCopy',
-  'productCopy:prepareWxDraftBoxProduct': 'productCopy',
-  'productCopy:createPreparedWxDraftBoxProduct': 'productCopy',
-  'productCopy:createWxDraftBoxProduct': 'productCopy',
-  'productCopy:deleteCreatedWxDraftBoxProduct': 'productCopy',
-  'wxCategoryData:downloadProductRules': 'productCopy',
-  'wxCategoryData:getProductRuleCacheStatus': 'productCopy',
   'drafts:fetch': 'productAudit',
   'drafts:submitAudit': 'productAudit',
   'drafts:delete': 'productAudit',
@@ -159,7 +137,6 @@ interface CreateBackgroundRouterOptions {
   getCurrentTabShippingSession: (sender?: chrome.runtime.MessageSender) => Promise<unknown>;
   getCurrentTabPurchaseLookupSession: (sender?: chrome.runtime.MessageSender) => Promise<unknown>;
   getCurrentTabTaobaoRefundSession: (sender?: chrome.runtime.MessageSender) => Promise<unknown>;
-  getCurrentTabProductCopySession: (sender?: chrome.runtime.MessageSender) => Promise<unknown>;
 }
 
 /**
@@ -179,8 +156,6 @@ export function createBackgroundRouter(options: CreateBackgroundRouterOptions): 
     ...createOrderAssociationRuntimeHandlers(),
     ...createPurchaseLookupRuntimeHandlers(options.getCurrentTabPurchaseLookupSession),
     ...createTaobaoRefundRuntimeHandlers(options.getCurrentTabTaobaoRefundSession),
-    ...createProductCopyRuntimeHandlers(options.getCurrentTabProductCopySession),
-    ...createWxCategoryDataRuntimeHandlers(),
     ...createDraftRuntimeHandlers({
       fetchDrafts,
       submitDraftAudit,

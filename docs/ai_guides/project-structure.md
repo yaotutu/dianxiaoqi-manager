@@ -8,11 +8,10 @@
 
 - `entrypoints/background.ts` 注册插件后台入口。
 - `entrypoints/dashboard/` 包含后台管理页面的 HTML 和 React 启动代码。
-- `entrypoints/taobao.content.tsx` 注册淘宝/天猫页面的通用 content script，承载发货助手、采购单读取、退款和商品采集等淘宝工作流。
-- `entrypoints/taobao-product-collector-main-world.content.ts` 是运行在 main world 的商品详情采集脚本，只负责读取商品公开字段并过滤掉地址、手机号等隐私信号；它通过自定义事件与 content script 通信，**不直接调用后台 IPC**。
+- `entrypoints/taobao.content.tsx` 注册淘宝/天猫页面的通用 content script，承载发货助手、采购单读取和退款等淘宝工作流。
 - `src/App.tsx`、`src/main.tsx` 和 `src/index.css` 提供应用外壳和全局样式。
 - `src/components/` 放置通用 UI，例如布局、统计卡片和账号弹窗。
-- `src/pages/` 按业务域组织功能页面，包括 `orders`、`settings`、`store-management`、`product-copy`（复制上货）、`scheduled-jobs`（定时任务）、`compliance`（合规扫描）、`batch-operations`（批量操作）和 `common-functions`（常用功能）。
+- `src/pages/` 按业务域组织功能页面，包括 `orders`、`settings`、`store-management`、`scheduled-jobs`（定时任务）、`compliance`（合规扫描）、`batch-operations`（批量操作）和 `common-functions`（常用功能）。
 - `src/pages/orders/` 按职责拆分：`OrdersPage.tsx` 负责页面状态和动作，`components/` 负责表格列、工具栏、详情弹窗和货源弹窗，`order-display.ts` 负责订单展示辅助逻辑。
 
 ## 后台（background）
@@ -57,6 +56,6 @@
 - **体量较大、需要索引查询**的持久化数据 → 放 `src/background/db/extension-db.ts` 的 Dexie 表里（订单快照 `OrderRecord`、活动日志、通知、账号快照等）。
 - **量小、整存整取、按账号聚合**的配置类数据 → 放 `src/background/store/` 的具体仓储里。
 - 新增 IndexedDB 表：在 `extension-db.ts` 里加 `Table` 定义和 schema version，不要另起 Dexie 实例。
-- 违禁词已全局化：不再随账号存储。`globalViolationWords` 是所有模块共享的通用词库，`moduleViolationWords` 按模块名（如 `'productCopy'`）存放各业务域补充词库，两者都写在 `__global_rules__` 这条全局 workspace 上，跨账号共享。
+- 违禁词已全局化：不再随账号存储。`globalViolationWords` 是所有模块共享的通用词库，`moduleViolationWords` 按模块名存放各业务域补充词库，两者都写在 `__global_rules__` 这条全局 workspace 上，跨账号共享。
 
 > 注意：`src/background/store.ts` 已退化为兼容导出层，新代码不要往里加内容，直接用 `src/background/store/` 下的具体仓储。

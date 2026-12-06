@@ -42,15 +42,6 @@ export const queryKeys = {
   productSources: {
     list: (accountId: string) => ['productSources', accountId] as const,
   },
-  productCopy: {
-    list: ['productCopy', 'list'] as const,
-    draftParameterOptions: (accountId: string) => ['productCopy', 'draftParameterOptions', accountId] as const,
-    createdProduct: (accountId: string, copyId: string) => ['productCopy', 'createdProduct', accountId, copyId] as const,
-    defaultSettings: (accountId: string) => ['productCopy', 'defaultSettings', accountId] as const,
-  },
-  wxCategoryData: {
-    productRuleCacheStatus: ['wxCategoryData', 'productRuleCacheStatus'] as const,
-  },
   orderAssociations: {
     list: (accountId: string) => ['orderAssociations', accountId] as const,
   },

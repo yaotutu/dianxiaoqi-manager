@@ -6,8 +6,7 @@
  * 参照 openai-compatible-client.ts 的 baseURL 归一化 + 超时/重试即可），
  * 上层 resolveScanWords / UI 都无需改动。
  *
- * 复用 taobao-itemcat-lookup.ts 的模块级 Promise 缓存模式：
- * 首次访问懒加载，进程内只加载一次。
+ * 使用模块级 Promise 缓存，首次访问懒加载，进程内只加载一次。
  */
 
 /** 默认违禁词的分类。后期云端可按类别分别下发更新。 */

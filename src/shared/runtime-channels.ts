@@ -3,19 +3,7 @@ import type { NotificationEntry, NotificationPreference } from './notification';
 import type { AppSettings, AppSettingsPatch, ViolationWordsSettings } from './settings';
 import type {
   Account,
-  ProductCopyCreatedProductRecord,
-  ProductCopyDefaultSettings,
-  ProductCopyDefaultSettingsPatch,
-  ProductCopyDraftParameterOptions,
-  ProductCopyRecord,
   Config,
-  CreatePreparedWxDraftBoxProductInput,
-  CreateProductCopySessionInput,
-  CreateWxDraftBoxProductInput,
-  CreateWxDraftBoxProductPrepareInput,
-  CreateWxProductDraftSuggestionInput,
-  DeleteCreatedWxDraftBoxProductInput,
-  DeleteCreatedWxDraftBoxProductResult,
   CreateShippingSessionInput,
   DeliveryCompanyOption,
   DraftProduct,
@@ -42,7 +30,6 @@ import type {
   ProductSourceBinding,
   ProductSourceItem,
   ProductQrcodeResult,
-  ProductCopySession,
   ProductAuditCategoryPrecheckInput,
   ProductAuditCategoryPrecheckResult,
   ProductAuditFailurePolicy,
@@ -63,16 +50,9 @@ import type {
   TaobaoLoginSnapshot,
   TaobaoSecurityChallengeSnapshot,
   TaobaoPurchaseOrderSnapshot,
-  TaobaoProductSnapshot,
   ScanItem,
   ComplianceScanResult,
   ViolationWordModule,
-  SyncWxCategoryProductRulesInput,
-  WxDraftBoxProductPrepareResult,
-  WxProductDraftSuggestionResult,
-  WxProductDraftCreationResult,
-  SyncWxCategoryProductRulesResult,
-  WxCategoryProductRuleCacheStatus,
 } from './types';
 
 export interface RuntimeChannels {
@@ -136,28 +116,6 @@ export interface RuntimeChannels {
   'productSources:set': { args: [accountId: string, productId: string, sources: ProductSourceItem[]]; result: ProductSourceBinding };
   'productSources:remove': { args: [accountId: string, productId: string, sourceId: string]; result: ProductSourceBinding };
   'products:getQrcode': { args: [accountId: string, productId: string]; result: ProductQrcodeResult };
-
-  'productCopy:list': { args: []; result: ProductCopyRecord[] };
-  'productCopy:remove': { args: [copyId: string]; result: void };
-  'productCopy:getDraftParameterOptions': { args: [accountId: string]; result: ProductCopyDraftParameterOptions };
-  'productCopy:getCreatedProduct': { args: [accountId: string, copyId: string]; result: ProductCopyCreatedProductRecord | null };
-  'productCopy:getDefaultSettings': { args: [accountId: string]; result: ProductCopyDefaultSettings };
-  'productCopy:saveDefaultSettings': { args: [accountId: string, patch: ProductCopyDefaultSettingsPatch]; result: ProductCopyDefaultSettings };
-  'productCopy:open': { args: [input: CreateProductCopySessionInput]; result: ProductCopySession };
-  'productCopy:getCurrentTabSession': { args: []; result: ProductCopySession | null };
-  'productCopy:markPageReady': { args: [sessionId: string]; result: ProductCopySession };
-  'productCopy:reportChallenge': { args: [sessionId: string, snapshot: TaobaoSecurityChallengeSnapshot]; result: ProductCopySession };
-  'productCopy:resolveChallenge': { args: [sessionId: string]; result: ProductCopySession };
-  'productCopy:complete': { args: [sessionId: string, snapshot: TaobaoProductSnapshot]; result: ProductCopyRecord };
-  'productCopy:fail': { args: [sessionId: string, error: string]; result: ProductCopySession };
-  'productCopy:suggestWxCategoryFromFullList': { args: [input: CreateWxProductDraftSuggestionInput]; result: WxProductDraftSuggestionResult };
-  'productCopy:prepareWxDraftBoxProduct': { args: [input: CreateWxDraftBoxProductPrepareInput]; result: WxDraftBoxProductPrepareResult };
-  'productCopy:createPreparedWxDraftBoxProduct': { args: [input: CreatePreparedWxDraftBoxProductInput]; result: WxProductDraftCreationResult };
-  'productCopy:createWxDraftBoxProduct': { args: [input: CreateWxDraftBoxProductInput]; result: WxProductDraftCreationResult };
-  'productCopy:deleteCreatedWxDraftBoxProduct': { args: [input: DeleteCreatedWxDraftBoxProductInput]; result: DeleteCreatedWxDraftBoxProductResult };
-
-  'wxCategoryData:downloadProductRules': { args: [input: SyncWxCategoryProductRulesInput]; result: SyncWxCategoryProductRulesResult };
-  'wxCategoryData:getProductRuleCacheStatus': { args: []; result: WxCategoryProductRuleCacheStatus };
 
   'shipping:open': { args: [input: CreateShippingSessionInput]; result: ShippingSession };
   'shipping:getCurrentTabSession': { args: []; result: ShippingSession | null };

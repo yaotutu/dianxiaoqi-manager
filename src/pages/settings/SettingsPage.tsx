@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { extensionApi } from '../../shared/extension-api';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, Button, Card, Descriptions, Form, Image, Input, Menu, Progress, Space, Tag, Typography, message } from 'antd';
+import { Alert, Button, Card, Descriptions, Form, Image, Input, Menu, Space, Tag, Typography, message } from 'antd';
 import {
-  CloudDownloadOutlined,
   InfoCircleOutlined,
   AppstoreOutlined,
   CustomerServiceOutlined,
@@ -19,7 +17,6 @@ import type { Account, Config, LicenseState } from '../../shared/types';
 import { DEFAULT_AI_SERVICE_SETTINGS } from '../../shared/settings';
 import { useAppSettingsQuery, useUpdateAppSettingsMutation } from '../../hooks/useOrderQueries';
 import type { SettingsTab } from '../../stores/dashboard-ui-preferences-store';
-import { queryKeys } from '../../query/query-keys';
 import StoreManagement from '../store-management/StoreManagement';
 import PurchaseLinkPanel from './PurchaseLinkPanel';
 import ViolationWordsPanel from './ViolationWordsPanel';
@@ -45,7 +42,6 @@ const MENU_ITEMS = [
   { key: 'license', label: '授权状态', icon: <SafetyCertificateOutlined /> },
   { key: 'aiService', label: 'AI 服务', icon: <RobotOutlined /> },
   { key: 'purchaseLink', label: '采购关联', icon: <LinkOutlined /> },
-  { key: 'baseData', label: '基础数据', icon: <CloudDownloadOutlined /> },
   { key: 'contact', label: '联系我们', icon: <CustomerServiceOutlined /> },
 ];
 
@@ -212,7 +208,7 @@ const AiServicePanel: React.FC = () => {
         showIcon
         style={{ marginBottom: 16 }}
         title="OpenAI 兼容配置仅保存在本机浏览器存储"
-        description="复制商品等模块会统一调用这里配置的 AI 服务。地址请填写 API 根地址，例如 https://api.openai.com/v1。"
+        description="地址请填写 API 根地址，例如 https://api.openai.com/v1。"
       />
       <Form
         form={form}
@@ -247,95 +243,6 @@ const AiServicePanel: React.FC = () => {
           保存设置
         </Button>
       </Form>
-    </Card>
-  );
-};
-
-interface BaseDataPanelProps {
-  accounts: Account[];
-  activeAccountId: string;
-}
-
-const BaseDataPanel: React.FC<BaseDataPanelProps> = ({ accounts, activeAccountId }) => {
-  const queryClient = useQueryClient();
-  const statusQuery = useQuery({
-    queryKey: queryKeys.wxCategoryData.productRuleCacheStatus,
-    queryFn: () => extensionApi.wxCategoryData.getProductRuleCacheStatus(),
-    refetchInterval: query => query.state.data?.syncing ? 2000 : false,
-  });
-
-  const downloadMutation = useMutation({
-    mutationFn: () => {
-      const accountId = activeAccountId || accounts[0]?.id || '';
-      if (!accountId) throw new Error('请先配置微信小店账号');
-      return extensionApi.wxCategoryData.downloadProductRules({ accountId });
-    },
-    onSuccess: async result => {
-      await queryClient.invalidateQueries({ queryKey: queryKeys.wxCategoryData.productRuleCacheStatus });
-      message.success(result.started ? '已开始下载微信类目云端数据' : '微信类目云端数据正在下载中');
-    },
-    onError: error => {
-      const detail = error instanceof Error ? error.message : '下载微信类目云端数据失败';
-      message.error(detail);
-    },
-  });
-
-  const status = statusQuery.data;
-  const percent = status?.total
-    ? Math.round(((status.cached + status.failed) / status.total) * 100)
-    : 0;
-
-  return (
-    <Card title="微信类目云端数据">
-      <Space direction="vertical" size={12} style={{ width: '100%', maxWidth: 760 }}>
-        <Space size={6} wrap>
-          <Tag>总类目 {status?.total ?? '-'}</Tag>
-          <Tag color="green">已下载 {status?.cached ?? '-'}</Tag>
-          <Tag color={status?.failed ? 'orange' : 'default'}>失败 {status?.failed ?? '-'}</Tag>
-          <Tag color={status?.missing ? 'blue' : 'default'}>缺失 {status?.missing ?? '-'}</Tag>
-          {status?.lastUpdatedAt && (
-            <Tag>最近更新 {formatTime(status.lastUpdatedAt)}</Tag>
-          )}
-        </Space>
-        <Progress
-          percent={percent}
-          size="small"
-          status={status?.failed ? 'exception' : status?.syncing ? 'active' : 'normal'}
-        />
-        {status?.syncing && (
-          <Alert
-            type="info"
-            showIcon
-            title="微信类目云端数据下载中"
-            description={`已处理 ${status.processed}/${status.total}，跳过 ${status.skipped}，当前：${status.currentPath || status.currentCatId || '-'}`}
-          />
-        )}
-        {status?.lastError && !status.syncing && (
-          <Alert
-            type="error"
-            showIcon
-            title="上次下载失败"
-            description={status.lastError}
-          />
-        )}
-        <Space>
-          <Button
-            type="primary"
-            icon={<CloudDownloadOutlined />}
-            loading={downloadMutation.isPending}
-            disabled={accounts.length === 0 || status?.syncing}
-            onClick={() => downloadMutation.mutate()}
-          >
-            下载云端类目数据
-          </Button>
-          <Button
-            onClick={() => statusQuery.refetch()}
-            loading={statusQuery.isFetching}
-          >
-            刷新状态
-          </Button>
-        </Space>
-      </Space>
     </Card>
   );
 };
@@ -411,7 +318,6 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ accounts, activeAccountId, 
         {activeTab === 'license' && <LicensePanel />}
         {activeTab === 'aiService' && <AiServicePanel />}
         {activeTab === 'purchaseLink' && <PurchaseLinkPanel />}
-        {activeTab === 'baseData' && <BaseDataPanel accounts={accounts} activeAccountId={activeAccountId} />}
         {activeTab === 'contact' && <ContactPanel />}
       </div>
     </div>

@@ -48,7 +48,7 @@ const triggerLabels: Record<ActivityLogTrigger, string> = {
   background: '后台',
 };
 
-const notificationDomains: ActivityLogDomain[] = ['productCopy', 'productAudit', 'orders', 'compliance', 'store', 'scheduler', 'system'];
+const notificationDomains: ActivityLogDomain[] = ['productAudit', 'orders', 'compliance', 'store', 'scheduler', 'system'];
 const notificationTopicsByDomain = NOTIFICATION_TOPIC_DEFINITIONS.reduce((acc, definition) => {
   const current = acc[definition.domain] || [];
   return { ...acc, [definition.domain]: [...current, definition.topic] };

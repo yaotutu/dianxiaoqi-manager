@@ -1,5 +1,4 @@
 import type {
-  ProductCopySession,
   PurchaseLookupSession,
   ShippingSession,
   TaobaoRefundSession,
@@ -29,17 +28,15 @@ export interface TaobaoContentSessions {
   shippingSession: ShippingSession | null;
   purchaseLookupSession: PurchaseLookupSession | null;
   taobaoRefundSession: TaobaoRefundSession | null;
-  productCopySession: ProductCopySession | null;
   workspaceRole: TaobaoWorkspaceRole | null;
 }
 
 export async function resolveTaobaoContentSessions(): Promise<TaobaoContentSessions> {
-  const [shippingSession, purchaseLookupSession, taobaoRefundSession, productCopySession, workspaceRole] = await Promise.all([
+  const [shippingSession, purchaseLookupSession, taobaoRefundSession, workspaceRole] = await Promise.all([
     waitForSession(() => extensionApi.shipping.getCurrentTabSession()),
     waitForSession(() => extensionApi.purchaseLookup.getCurrentTabSession()),
     waitForSession(() => extensionApi.taobaoRefund.getCurrentTabSession()),
-    waitForSession(() => extensionApi.productCopy.getCurrentTabSession()),
     extensionApi.taobaoWorkspace.getCurrentRole().catch(() => null),
   ]);
-  return { shippingSession, purchaseLookupSession, taobaoRefundSession, productCopySession, workspaceRole };
+  return { shippingSession, purchaseLookupSession, taobaoRefundSession, workspaceRole };
 }

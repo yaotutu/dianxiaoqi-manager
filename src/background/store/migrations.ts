@@ -199,7 +199,8 @@ export async function migrateStore(): Promise<void> {
   };
   await localStorage.remove([...LEGACY_BUSINESS_KEYS, ...legacyCacheKeys(store)]);
   if ((typeof store.storageVersion === 'number' ? store.storageVersion : 0) < 12) {
-    await extensionDb.productCopyRecords.clear();
+    // 版本 12 的历史迁移仍需清理旧格式的上货记录。
+    await extensionDb.table('productCopyRecords').clear();
   }
   await chrome.storage.local.set({ storageVersion: CURRENT_STORAGE_VERSION });
 }

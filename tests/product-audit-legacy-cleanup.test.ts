@@ -85,7 +85,8 @@ test('cleanupProductAuditLegacyData removes old audit config, rules, jobs, and l
   assert.equal('defaultFailureAction' in workspace.productAuditConfig, false);
   assert.equal('skipKeywords' in workspace.rules, false);
   assert.equal('blacklistRules' in workspace.rules, false);
-  assert.equal(workspace.rules.productAuditDefaultFailureAction, 'keepDraft');
+  // 旧配置的失败动作随 taskConfig 字段清理，规则层回退到当前默认值。
+  assert.equal(workspace.rules.productAuditDefaultFailureAction, 'deleteDraft');
   assert.deepEqual(workspace.scheduledJobs, []);
 
   const logs = await extensionDb.accountLogs.toArray();

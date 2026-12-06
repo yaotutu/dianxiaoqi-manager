@@ -22,16 +22,14 @@ const { Header, Sider, Content } = AntLayout;
 
 const SettingsPage = lazy(() => import('../pages/settings/SettingsPage'));
 const OrdersPage = lazy(() => import('../pages/orders/OrdersPage'));
-const ProductCopyPage = lazy(() => import('../pages/product-copy/ProductCopyPage'));
 const ProductAuditPage = lazy(() => import('../pages/common-functions/ProductAuditPage'));
 const ScheduledJobsPage = lazy(() => import('../pages/scheduled-jobs/ScheduledJobsPage'));
 const CompliancePage = lazy(() => import('../pages/compliance/CompliancePage'));
 
-const ACCOUNT_MODULES = new Set<string>(['orders', 'productCopy', 'commonFunctions', 'violation']);
+const ACCOUNT_MODULES = new Set<string>(['orders', 'commonFunctions', 'violation']);
 
 const MODULES: { key: DashboardModuleType; label: string }[] = [
   { key: 'orders', label: '订单管理' },
-  { key: 'productCopy', label: '复制商品' },
   { key: 'commonFunctions', label: '商品提审' },
   { key: 'scheduledJobs', label: '调度任务' },
   { key: 'violation', label: '商品合规扫描' },
@@ -171,7 +169,6 @@ const AccountModuleContent: React.FC<{
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       {activeModule === 'orders' && <OrdersPage scope={orderScope} accounts={accounts} />}
-      {activeModule === 'productCopy' && <ProductCopyPage accountId={activeAccount.id} accountName={activeAccount.name} />}
       {activeModule === 'commonFunctions' && <ProductAuditPage accountId={activeAccount.id} accounts={accounts} scope="account" />}
       {activeModule === 'violation' && <CompliancePage accountId={activeAccount.id} />}
     </div>

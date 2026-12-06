@@ -1,18 +1,6 @@
 import type {
   Account,
-  ProductCopyCreatedProductRecord,
-  ProductCopyDefaultSettings,
-  ProductCopyDefaultSettingsPatch,
-  ProductCopyDraftParameterOptions,
-  ProductCopyRecord,
   Config,
-  CreatePreparedWxDraftBoxProductInput,
-  CreateProductCopySessionInput,
-  CreateWxDraftBoxProductInput,
-  CreateWxDraftBoxProductPrepareInput,
-  CreateWxProductDraftSuggestionInput,
-  DeleteCreatedWxDraftBoxProductInput,
-  DeleteCreatedWxDraftBoxProductResult,
   CreateShippingSessionInput,
   DeliveryCompanyOption,
   DraftProduct,
@@ -39,7 +27,6 @@ import type {
   ProductSourceBinding,
   ProductSourceItem,
   ProductQrcodeResult,
-  ProductCopySession,
   ProductAuditCategoryPrecheckInput,
   ProductAuditCategoryPrecheckResult,
   ProductAuditFailurePolicy,
@@ -60,16 +47,9 @@ import type {
   TaobaoRefundSession,
   TaobaoSecurityChallengeSnapshot,
   TaobaoPurchaseOrderSnapshot,
-  TaobaoProductSnapshot,
   ScanItem,
   ComplianceScanResult,
   ViolationWordModule,
-  SyncWxCategoryProductRulesInput,
-  WxDraftBoxProductPrepareResult,
-  WxProductDraftSuggestionResult,
-  WxProductDraftCreationResult,
-  SyncWxCategoryProductRulesResult,
-  WxCategoryProductRuleCacheStatus,
 } from './types';
 import type { ActivityLogEntry } from './activity-log';
 import type { NotificationEntry, NotificationPreference } from './notification';
@@ -214,56 +194,6 @@ export const extensionApi = {
   },
   products: {
     getQrcode: (accountId: string, productId: string): Promise<ProductQrcodeResult> => invoke('products:getQrcode', accountId, productId),
-  },
-  productCopy: {
-    list: (): Promise<ProductCopyRecord[]> => invoke('productCopy:list'),
-    remove: (copyId: string): Promise<void> => invoke('productCopy:remove', copyId),
-    getDraftParameterOptions: (accountId: string): Promise<ProductCopyDraftParameterOptions> =>
-      invoke('productCopy:getDraftParameterOptions', accountId),
-    getCreatedProduct: (accountId: string, copyId: string): Promise<ProductCopyCreatedProductRecord | null> =>
-      invoke('productCopy:getCreatedProduct', accountId, copyId),
-    getDefaultSettings: (accountId: string): Promise<ProductCopyDefaultSettings> =>
-      invoke('productCopy:getDefaultSettings', accountId),
-    saveDefaultSettings: (accountId: string, patch: ProductCopyDefaultSettingsPatch): Promise<ProductCopyDefaultSettings> =>
-      invoke('productCopy:saveDefaultSettings', accountId, patch),
-    open: (input: CreateProductCopySessionInput): Promise<ProductCopySession> =>
-      invoke('productCopy:open', input),
-    getCurrentTabSession: (): Promise<ProductCopySession | null> =>
-      invoke('productCopy:getCurrentTabSession'),
-    markPageReady: (sessionId: string): Promise<ProductCopySession> =>
-      invoke('productCopy:markPageReady', sessionId),
-    reportChallenge: (
-      sessionId: string,
-      snapshot: TaobaoSecurityChallengeSnapshot,
-    ): Promise<ProductCopySession> => invoke('productCopy:reportChallenge', sessionId, snapshot),
-    resolveChallenge: (sessionId: string): Promise<ProductCopySession> =>
-      invoke('productCopy:resolveChallenge', sessionId),
-    complete: (sessionId: string, snapshot: TaobaoProductSnapshot): Promise<ProductCopyRecord> =>
-      invoke('productCopy:complete', sessionId, snapshot),
-    fail: (sessionId: string, error: string): Promise<ProductCopySession> =>
-      invoke('productCopy:fail', sessionId, error),
-    suggestWxCategoryFromFullList: (input: CreateWxProductDraftSuggestionInput): Promise<WxProductDraftSuggestionResult> =>
-      invoke('productCopy:suggestWxCategoryFromFullList', input),
-    prepareWxDraftBoxProduct: (input: CreateWxDraftBoxProductPrepareInput): Promise<WxDraftBoxProductPrepareResult> =>
-      invoke('productCopy:prepareWxDraftBoxProduct', input),
-    createPreparedWxDraftBoxProduct: (input: CreatePreparedWxDraftBoxProductInput): Promise<WxProductDraftCreationResult> =>
-      invoke('productCopy:createPreparedWxDraftBoxProduct', input),
-    createWxDraftBoxProduct: (input: CreateWxDraftBoxProductInput): Promise<WxProductDraftCreationResult> =>
-      invoke('productCopy:createWxDraftBoxProduct', input),
-    deleteCreatedWxDraftBoxProduct: (input: DeleteCreatedWxDraftBoxProductInput): Promise<DeleteCreatedWxDraftBoxProductResult> =>
-      invoke('productCopy:deleteCreatedWxDraftBoxProduct', input),
-    onCompleted: (callback: (listing: ProductCopyRecord) => void) =>
-      onRuntimeEvent('productCopy:completed', callback),
-    onFailed: (callback: (payload: { url: string; error: string }) => void) =>
-      onRuntimeEvent('productCopy:failed', callback),
-    onChallenge: (callback: (payload: { url: string; reason: string }) => void) =>
-      onRuntimeEvent('productCopy:challenge', callback),
-  },
-  wxCategoryData: {
-    downloadProductRules: (input: SyncWxCategoryProductRulesInput): Promise<SyncWxCategoryProductRulesResult> =>
-      invoke('wxCategoryData:downloadProductRules', input),
-    getProductRuleCacheStatus: (): Promise<WxCategoryProductRuleCacheStatus> =>
-      invoke('wxCategoryData:getProductRuleCacheStatus'),
   },
   shipping: {
     open: (input: CreateShippingSessionInput): Promise<ShippingSession> => invoke('shipping:open', input),

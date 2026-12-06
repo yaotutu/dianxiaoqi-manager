@@ -51,7 +51,6 @@ Do not use for: refactoring, writing scripts from scratch, debugging business lo
 - `npm test` 运行 `tests/` 下的 `node:test` 测试（详见 `docs/ai_guides/testing.md`）。
 - `npm run build` 构建 Chrome 插件包；`npm run build:firefox` 构建 Firefox 版本。
 - `npm run zip` / `npm run zip:firefox` 创建可分发压缩包。
-- `npm run data:wxshop-categories`、`npm run data:category-map:itemcats` 离线生成微信小店分类与淘宝类目映射数据。
 
 ## 交付前自检
 
@@ -69,13 +68,13 @@ Do not use for: refactoring, writing scripts from scratch, debugging business lo
 
 - 改目录布局、新增入口、调整模块归属、决定数据存哪 → `docs/ai_guides/project-structure.md`（含存储仓储 + 持久化分层）
 - 改完代码不确定要不要刷页 / reload 插件 / 重启 dev server → `docs/ai_guides/dev-reload.md`（含 WXT 开发浏览器约定）
-- 写测试、跑测试、踩 `OrderStatus` enum 的坑、补用例 → `docs/ai_guides/testing.md`
+- 写测试、跑测试、补用例 → `docs/ai_guides/testing.md`
 
 **领域指南（改对应业务域时必读）：**
 
 - 后端分层、runtime IPC 类型化、前端意图层、存储与 TanStack Query 缓存闭环、Zustand、host permissions → `docs/ai_guides/architecture.md`
 - 微信小店接口调用、access token 生命周期、`client.ts` 边界 → `docs/ai_guides/wxshop-token.md`
-- 上货草稿箱 vs 商品提审边界、`listing=0` 门禁、`categoryprecheck` 归属 → `docs/ai_guides/listing-vs-audit.md`
+- 商品提审与独立上货插件的边界、`listing=0` 门禁、`categoryprecheck` 归属 → `docs/ai_guides/listing-vs-audit.md`
 - 定时任务、`ScheduledJob`、调度中心、executor 注册 → `docs/ai_guides/scheduler.md`
 - 淘宝/天猫页面读取、`src/content/taobao/` 分层、选择器保守原则、工作标签页、安全验证 → `docs/ai_guides/taobao-reading.md`
 - 发货助手会话流程、`ShippingSession`、content 工具栏 → `docs/ai_guides/shipping.md`

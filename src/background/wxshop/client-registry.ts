@@ -12,9 +12,7 @@ function listingClientKey(accountId: string, domain: ActivityLogDomain): string 
 }
 
 /**
- * 商品发布域客户端。
- *
- * 只包含草稿、提审、删除和配额能力；后续复制商品 API 也归入这个功能域。
+ * 管家使用的商品客户端，供草稿查询和删除、合规扫描、商品提审、配额及分享码查询使用。
  */
 export async function getListingClient(
   accountId: string,

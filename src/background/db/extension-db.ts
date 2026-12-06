@@ -3,9 +3,6 @@ import type { NotificationPreference } from '../../shared/notification';
 import type { AppSettings } from '../../shared/settings';
 import type {
   Config,
-  ProductCopyCreatedProductRecord,
-  ProductCopyDefaultSettings,
-  ProductCopyRecord,
   Order,
   OrderAssociation,
   OrderRealAddressCache,
@@ -17,7 +14,6 @@ import type {
   ScheduledJob,
   StatusRule,
   StoredOrderSource,
-  WxCategoryProductRuleCacheItem,
 } from '../../shared/types';
 
 export interface AccountRecord {
@@ -94,10 +90,6 @@ export class ExtensionDb extends Dexie {
   accountWorkspaces!: Table<AccountWorkspaceRecord, string>;
   accountLogs!: Table<AccountLogRecord, string>;
   accountSyncStates!: Table<AccountSyncStateRecord, string>;
-  productCopyRecords!: Table<ProductCopyRecord, string>;
-  productCopyCreatedProducts!: Table<ProductCopyCreatedProductRecord, string>;
-  productCopyDefaultSettings!: Table<ProductCopyDefaultSettings, string>;
-  wxCategoryProductRules!: Table<WxCategoryProductRuleCacheItem, string>;
 
   constructor() {
     // 数据库名与 dianxiaoqi-manager 保持一致，避免与同系列其他扩展（如上货扩展）共享或冲突本地缓存。
@@ -142,7 +134,7 @@ export class ExtensionDb extends Dexie {
       accountWorkspaces: 'accountId, updatedAt',
       accountLogs: 'id, accountId, kind, [accountId+kind+timestamp], timestamp',
       accountSyncStates: 'accountId, appId, revision, updatedAt',
-      // Dexie 只能通过旧表名显式声明 null 来删除历史表；新代码只读写 productCopyRecords。
+      // 保留历史上货表的版本定义，升级管家时继续保留已有的本地数据。
       collectedProductListings: null,
       productCopyRecords: 'id, updatedAt, collectedAt',
       wxCategoryProductRules: 'id, catId, releaseMode, updatedAt, lastError',

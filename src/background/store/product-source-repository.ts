@@ -1,5 +1,5 @@
 import { v4 as uuidv4 } from 'uuid';
-import type { ProductCopyRecord, ProductSourceBinding, ProductSourceItem, WxProductDraftCreationResult } from '../../shared/types';
+import type { ProductSourceBinding, ProductSourceItem } from '../../shared/types';
 import { ensureAccountWorkspace, updateAccountWorkspace } from './workspace-repository.ts';
 
 type ProductSourceInput = Pick<ProductSourceItem, 'id' | 'url' | 'quantity' | 'remark' | 'createdAt' | 'updatedAt'>
@@ -48,35 +48,4 @@ export async function removeProductSource(accountId: string, productId: string, 
     ?.sources
     .filter(source => source.id !== sourceId) || [];
   return setProductSources(accountId, productId, sources);
-}
-
-// 复制商品只做商品级货源关联：用户后期查订单时能定位到原淘宝链接。
-// SKU 级映射先保留在 source metadata 上，不参与当前淘宝复制流程的业务判断。
-export async function addProductCopySourceBinding(
-  result: WxProductDraftCreationResult,
-  source: ProductCopyRecord,
-): Promise<ProductSourceBinding> {
-  const existing = (await getProductSources(result.accountId))
-    .find(binding => binding.productId === result.productId)
-    ?.sources || [];
-  const normalizedUrl = source.sourceUrl.trim();
-  if (existing.some(item => item.url.trim() === normalizedUrl)) {
-    return setProductSources(result.accountId, result.productId, existing);
-  }
-  return setProductSources(result.accountId, result.productId, [
-    ...existing,
-    {
-      id: '',
-      url: normalizedUrl,
-      quantity: 1,
-      remark: `复制商品自动关联：${source.title}`.slice(0, 120),
-      sourceType: 'productCopy',
-      sourcePlatform: source.identity.platform,
-      sourceItemId: source.identity.itemId,
-      sourceTitle: source.title,
-      createdBy: 'productCopy',
-      createdAt: 0,
-      updatedAt: 0,
-    },
-  ]);
 }
