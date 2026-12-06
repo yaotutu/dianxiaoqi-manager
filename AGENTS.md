@@ -17,7 +17,7 @@ Do not use for: refactoring, writing scripts from scratch, debugging business lo
 
 ## 项目概览
 
-Chrome Manifest V3 插件，帮助商户管理微信小店铺，提供订单管理、店铺管理、商品合规扫描、复制上货、定时任务等能力。技术形态分三块：background service worker（后台逻辑 + 微信小店/淘宝对接）、dashboard（React 管理页）、content scripts（注入淘宝/天猫页面做采集与自动化）。
+店小七管家（`dianxiaoqi-manager`）Chrome Manifest V3 插件，专注微信小店多店铺除上货外的日常运营管理，提供订单管理、发货助手、店铺管理、商品提审、商品合规扫描、定时任务等能力。技术形态分三块：background service worker（后台逻辑 + 微信小店/淘宝对接）、dashboard（React 管理页）、content scripts（注入淘宝/天猫页面做采集与自动化）。
 
 ## 核心技术栈基准
 

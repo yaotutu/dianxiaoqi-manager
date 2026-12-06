@@ -85,7 +85,7 @@ export const PurchaseLookupToolbar: React.FC<Props> = ({ session }) => {
   return (
     <section className="dianxiaoqi-purchase-lookup">
       <div className="dianxiaoqi-purchase-lookup__header">
-        <strong>店小七正在读取淘宝订单</strong>
+        <strong>店小七管家正在读取淘宝订单</strong>
         <span>{completed ? '已完成' : '请保持此页面打开'}</span>
       </div>
       <div className="dianxiaoqi-purchase-lookup__body">

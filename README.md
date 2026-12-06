@@ -1,6 +1,6 @@
-# Dianxiaoqi Extension
+# Dianxiaoqi Manager
 
-店小七 Chrome Manifest V3 插件版，基于 WXT、React、TypeScript 和 Ant Design。
+店小七管家（dianxiaoqi-manager）Chrome Manifest V3 插件，负责微信小店多店铺除上货外的日常运营管理（订单管理、发货助手、商品提审、合规扫描、定时任务等），基于 WXT、React、TypeScript 和 Ant Design。
 
 ## Environment
 

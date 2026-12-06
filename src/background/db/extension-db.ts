@@ -100,7 +100,8 @@ export class ExtensionDb extends Dexie {
   wxCategoryProductRules!: Table<WxCategoryProductRuleCacheItem, string>;
 
   constructor() {
-    super('dianxiaoqi-extension');
+    // 数据库名与 dianxiaoqi-manager 保持一致，避免与同系列其他扩展（如上货扩展）共享或冲突本地缓存。
+    super('dianxiaoqi-manager');
     this.version(1).stores({
       accounts: 'id, appId, updatedAt',
       orders: '[accountId+orderId], accountId, [accountId+status+updateTime], [accountId+createTime], [accountId+lastFetchedAt]',

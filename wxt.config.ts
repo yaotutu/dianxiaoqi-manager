@@ -64,13 +64,13 @@ export default defineConfig({
     ],
   },
   manifest: {
-    name: '店小七',
-    description: '微信小店多账户商品提审、订单管理和商品合规扫描工具',
+    name: '店小七管家',
+    description: '店小七管家：微信小店多账户订单管理、商品提审、合规扫描与日常运营工具',
     version: packageJson.version,
     permissions: EXTENSION_PERMISSIONS,
     host_permissions: HOST_PERMISSIONS,
     action: {
-      default_title: '打开店小七',
+      default_title: '打开店小七管家',
     },
   },
 });

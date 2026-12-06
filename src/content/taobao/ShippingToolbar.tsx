@@ -349,7 +349,7 @@ export const ShippingToolbar: React.FC<Props> = ({ session }) => {
           type="button"
           className="dianxiaoqi-shipping-collapsed-button"
           onClick={() => setCollapsed(false)}
-          title="展开店小七发货助手"
+          title="展开店小七管家发货助手"
         >
           发货助手
         </button>
@@ -388,7 +388,7 @@ export const ShippingToolbar: React.FC<Props> = ({ session }) => {
         onPointerCancel={handleDragEnd}
       >
         <div className="dianxiaoqi-shipping-title">
-          <strong>店小七发货助手</strong>
+          <strong>店小七管家发货助手</strong>
           <span className="dianxiaoqi-shipping-status">{activeSession.status} · 拖动标题可调整位置</span>
         </div>
         <button

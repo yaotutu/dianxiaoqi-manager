@@ -1,6 +1,6 @@
 {
-  "name": "dianxiaoqi-extension",
-  "description": "店小七 Chrome MV3 extension",
+  "name": "dianxiaoqi-manager",
+  "description": "店小七管家 Chrome MV3 插件：微信小店多店铺日常管理、订单发货、商品提审与合规扫描",
   "private": true,
   "version": "0.0.50",
   "packageManager": "npm@10.9.8",

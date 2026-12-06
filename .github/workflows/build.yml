@@ -47,9 +47,9 @@ jobs:
           npm run zip
           mkdir -p release
           VERSION=$(node -p "require('./package.json').version")
-          cp output/*.zip "release/wishop-extension-v${VERSION}.zip"
+          cp output/*.zip "release/dianxiaoqi-manager-v${VERSION}.zip"
           echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
-          echo "ZIP_PATH=release/wishop-extension-v${VERSION}.zip" >> "$GITHUB_ENV"
+          echo "ZIP_PATH=release/dianxiaoqi-manager-v${VERSION}.zip" >> "$GITHUB_ENV"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
@@ -62,7 +62,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@v4
         with:
-          name: wishop-extension-v${{ env.VERSION }}
+          name: dianxiaoqi-manager-v${{ env.VERSION }}
           path: ${{ env.ZIP_PATH }}
           if-no-files-found: error
 
@@ -70,7 +70,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: Wishop Extension v${{ env.VERSION }}
+          name: Dianxiaoqi Manager v${{ env.VERSION }}
           files: ${{ env.ZIP_PATH }}
           draft: false
           prerelease: false

@@ -64,7 +64,7 @@ const AboutPanel: React.FC = () => {
   return (
     <Card title="关于">
       <Descriptions column={1} style={{ maxWidth: 500 }}>
-        <Descriptions.Item label="应用名称">店小七 (Dianxiaoqi)</Descriptions.Item>
+        <Descriptions.Item label="应用名称">店小七管家 (Dianxiaoqi Manager)</Descriptions.Item>
         <Descriptions.Item label="当前版本">v{version}</Descriptions.Item>
       </Descriptions>
     </Card>
@@ -82,9 +82,9 @@ const ProductPanel: React.FC = () => {
 
   return (
     <Card title="产品介绍">
-      <Title level={4}>店小七 (Dianxiaoqi)</Title>
+      <Title level={4}>店小七管家 (Dianxiaoqi Manager)</Title>
       <Paragraph style={{ maxWidth: 600, color: '#555' }}>
-        店小七是一款专为微信小店商家打造的桌面效率工具，帮助你高效管理多个店铺的商品上架、审核和合规检测流程。
+        店小七管家是一款专为微信小店商家打造的多店铺管理效率工具，负责除上货外的日常店铺运营，包括订单管理、发货助手、商品提审、合规扫描与定时调度。
       </Paragraph>
       <div style={{ marginTop: 24 }}>
         <Title level={5}>核心功能</Title>

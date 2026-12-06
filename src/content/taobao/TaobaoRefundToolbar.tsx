@@ -127,7 +127,7 @@ export const TaobaoRefundToolbar: React.FC<Props> = ({ session }) => {
   return (
     <section className="dianxiaoqi-purchase-lookup">
       <div className="dianxiaoqi-purchase-lookup__header">
-        <strong>店小七正在准备淘宝退款</strong>
+        <strong>店小七管家正在准备淘宝退款</strong>
         <span>{completed ? (session.autoSubmit ? '已自动提交' : '待手动提交') : '请保持此页面打开'}</span>
       </div>
       <div className="dianxiaoqi-purchase-lookup__body">
